@@ -12,15 +12,15 @@ not through GitHub URLs. The installation guide is at
 
 Release `v<version>` contains:
 
-| File | Content |
-| --- | --- |
-| `stream-connect-agent_<version>_linux_amd64.tar.gz` | The agent, `install.sh`, systemd unit, and licenses |
-| `SHA256SUMS` | SHA-256 checksums of all files in the release |
-| `stream-connect-agent_<version>.cdx.json` | Software bill of materials (CycloneDX) |
-| `stream-connect-agent_<version>.intoto.jsonl` | SLSA build provenance |
-| `manifest.json` | Version, source revision, and checksum of every file |
-| `current.json` | The latest version; served at `install.moyaflow.de/stream-connect-agent/current.json` |
-| `*.sigstore.json` | Sigstore signature bundles for the tarball, `SHA256SUMS`, `manifest.json`, and `current.json` |
+| File                                                | Content                                                                                       |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `stream-connect-agent_<version>_linux_amd64.tar.gz` | The agent, `install.sh`, systemd unit, and licenses                                           |
+| `SHA256SUMS`                                        | SHA-256 checksums of all files in the release                                                 |
+| `stream-connect-agent_<version>.cdx.json`           | Software bill of materials (CycloneDX)                                                        |
+| `stream-connect-agent_<version>.intoto.jsonl`       | SLSA build provenance                                                                         |
+| `manifest.json`                                     | Version, source revision, and checksum of every file                                          |
+| `current.json`                                      | The latest version; served at `install.moyaflow.de/stream-connect-agent/current.json`         |
+| `*.sigstore.json`                                   | Sigstore signature bundles for the tarball, `SHA256SUMS`, `manifest.json`, and `current.json` |
 
 Published releases cannot be changed or deleted. A faulty release is fixed by a
 new version; older versions stay available for rollback.
@@ -31,7 +31,7 @@ You need [cosign](https://docs.sigstore.dev/cosign/system_config/installation/)
 2.4 or later, and `slsa-verifier` for the provenance check.
 
 ```bash
-VERSION=1.2.0
+VERSION=1.3.0
 BASE=https://install.moyaflow.de/stream-connect-agent/$VERSION
 TARBALL=stream-connect-agent_${VERSION}_linux_amd64.tar.gz
 
@@ -53,6 +53,30 @@ slsa-verifier verify-artifact "$TARBALL" \
 
 Both commands print `Verified OK` / `PASSED` on success. Do not install a
 tarball that fails verification.
+
+## Check for vulnerabilities
+
+Every release has a VEX document that states which known vulnerabilities in
+the agent's components affect it. Scan the release SBOM together with the VEX
+of the same version:
+
+```bash
+VERSION=1.3.0
+curl -fLO "https://install.moyaflow.de/stream-connect-agent/$VERSION/stream-connect-agent_${VERSION}.cdx.json"
+curl -fLo "stream-connect-agent_${VERSION}.vex.cdx.json" \
+  "https://install.moyaflow.de/stream-connect-agent/vex/$VERSION.cdx.json"
+
+trivy sbom "stream-connect-agent_${VERSION}.cdx.json" \
+  --vex "stream-connect-agent_${VERSION}.vex.cdx.json"
+```
+
+Scan the SBOM, not the tarball or the binary: scanners do not open the tarball,
+and the binary does not list its Go modules, so a scan of it misses their
+vulnerabilities.
+
+The VEX can change after a release, when a new vulnerability is analyzed; the
+SBOM never does. Download the VEX again before each scan. See
+[`vex/`](vex/README.md).
 
 ## Security
 

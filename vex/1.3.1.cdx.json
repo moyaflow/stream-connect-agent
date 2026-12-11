@@ -1,0 +1,24 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:a06cabf5-7c75-42e4-8c65-e4c274665d71",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-11T20:36:00Z",
+    "component": {
+      "type": "application",
+      "name": "stream-connect-agent",
+      "version": "1.3.1"
+    },
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "govulncheck",
+          "version": "v1.3.0"
+        }
+      ]
+    }
+  },
+  "vulnerabilities": []
+}

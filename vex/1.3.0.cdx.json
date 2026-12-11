@@ -2,9 +2,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "serialNumber": "urn:uuid:1f2edfad-db92-426d-9dd5-8ac08b7bf551",
-  "version": 1,
+  "version": 2,
   "metadata": {
-    "timestamp": "2026-12-05T14:15:01Z",
+    "timestamp": "2026-12-11T20:57:10Z",
     "component": {
       "type": "application",
       "name": "stream-connect-agent",
@@ -20,5 +20,204 @@
       ]
     }
   },
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "CVE-2026-97044",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97044"
+      },
+      "analysis": {
+        "state": "exploitable",
+        "detail": "govulncheck: the agent calls the vulnerable code."
+      },
+      "affects": [
+        {
+          "ref": "urn:cdx:1293b948-311a-4169-a5fb-f21dd504606e/1#pkg:golang/std@go1.27.4?type=module"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-97047",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97047"
+      },
+      "analysis": {
+        "state": "exploitable",
+        "detail": "govulncheck: the agent calls the vulnerable code."
+      },
+      "affects": [
+        {
+          "ref": "urn:cdx:1293b948-311a-4169-a5fb-f21dd504606e/1#pkg:golang/std@go1.27.4?type=module"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-97048",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97048"
+      },
+      "analysis": {
+        "state": "not_affected",
+        "justification": "code_not_reachable",
+        "detail": "govulncheck: the agent binary contains the vulnerable code but never calls it."
+      },
+      "affects": [
+        {
+          "ref": "urn:cdx:1293b948-311a-4169-a5fb-f21dd504606e/1#pkg:golang/std@go1.27.4?type=module"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-97049",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97049"
+      },
+      "analysis": {
+        "state": "not_affected",
+        "justification": "code_not_reachable",
+        "detail": "govulncheck: the agent binary contains the vulnerable code but never calls it."
+      },
+      "affects": [
+        {
+          "ref": "urn:cdx:1293b948-311a-4169-a5fb-f21dd504606e/1#pkg:golang/std@go1.27.4?type=module"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-97050",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97050"
+      },
+      "analysis": {
+        "state": "exploitable",
+        "detail": "govulncheck: the agent calls the vulnerable code."
+      },
+      "affects": [
+        {
+          "ref": "urn:cdx:1293b948-311a-4169-a5fb-f21dd504606e/1#pkg:golang/std@go1.27.4?type=module"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-97053",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97053"
+      },
+      "analysis": {
+        "state": "not_affected",
+        "justification": "code_not_reachable",
+        "detail": "govulncheck: the agent binary contains the vulnerable code but never calls it."
+      },
+      "affects": [
+        {
+          "ref": "urn:cdx:1293b948-311a-4169-a5fb-f21dd504606e/1#pkg:golang/std@go1.27.4?type=module"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-7037",
+      "source": {
+        "name": "OSV",
+        "url": "https://pkg.go.dev/vuln/GO-2026-7037"
+      },
+      "analysis": {
+        "state": "not_affected",
+        "justification": "code_not_reachable",
+        "detail": "govulncheck: the agent binary contains the vulnerable code but never calls it."
+      },
+      "affects": [
+        {
+          "ref": "urn:cdx:1293b948-311a-4169-a5fb-f21dd504606e/1#pkg:golang/std@go1.27.4?type=module"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-7038",
+      "source": {
+        "name": "OSV",
+        "url": "https://pkg.go.dev/vuln/GO-2026-7038"
+      },
+      "analysis": {
+        "state": "exploitable",
+        "detail": "govulncheck: the agent calls the vulnerable code."
+      },
+      "affects": [
+        {
+          "ref": "urn:cdx:1293b948-311a-4169-a5fb-f21dd504606e/1#pkg:golang/std@go1.27.4?type=module"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-7039",
+      "source": {
+        "name": "OSV",
+        "url": "https://pkg.go.dev/vuln/GO-2026-7039"
+      },
+      "analysis": {
+        "state": "not_affected",
+        "justification": "code_not_reachable",
+        "detail": "govulncheck: the agent binary contains the vulnerable code but never calls it."
+      },
+      "affects": [
+        {
+          "ref": "urn:cdx:1293b948-311a-4169-a5fb-f21dd504606e/1#pkg:golang/std@go1.27.4?type=module"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-7049",
+      "source": {
+        "name": "OSV",
+        "url": "https://pkg.go.dev/vuln/GO-2026-7049"
+      },
+      "analysis": {
+        "state": "not_affected",
+        "justification": "code_not_reachable",
+        "detail": "govulncheck: the agent binary contains the vulnerable code but never calls it."
+      },
+      "affects": [
+        {
+          "ref": "urn:cdx:1293b948-311a-4169-a5fb-f21dd504606e/1#pkg:golang/std@go1.27.4?type=module"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-7051",
+      "source": {
+        "name": "OSV",
+        "url": "https://pkg.go.dev/vuln/GO-2026-7051"
+      },
+      "analysis": {
+        "state": "exploitable",
+        "detail": "govulncheck: the agent calls the vulnerable code."
+      },
+      "affects": [
+        {
+          "ref": "urn:cdx:1293b948-311a-4169-a5fb-f21dd504606e/1#pkg:golang/std@go1.27.4?type=module"
+        }
+      ]
+    },
+    {
+      "id": "GO-2026-7052",
+      "source": {
+        "name": "OSV",
+        "url": "https://pkg.go.dev/vuln/GO-2026-7052"
+      },
+      "analysis": {
+        "state": "exploitable",
+        "detail": "govulncheck: the agent calls the vulnerable code."
+      },
+      "affects": [
+        {
+          "ref": "urn:cdx:1293b948-311a-4169-a5fb-f21dd504606e/1#pkg:golang/std@go1.27.4?type=module"
+        }
+      ]
+    }
+  ]
 }
